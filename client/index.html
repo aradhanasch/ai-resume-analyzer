@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Resume Analyzer</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+    }
+
+    textarea {
+      width: 60%;
+      height: 150px;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      background: white;
+      padding: 20px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AI Resume Analyzer</h1>
+
+  <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+  <br>
+  <button onclick="analyze()">Analyze Resume</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function analyze() {
+      const resumeText = document.getElementById("resume").value;
+
+      const response = await fetch("http://localhost:5000/analyze", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ resume: resumeText })
+      });
+
+      const data = await response.json();
+
+      document.getElementById("result").innerHTML = `
+        <h3>Score: ${data.score}</h3>
+        <p><strong>Suggestions:</strong></p>
+        <ul>
+          ${data.suggestions.map(s => `<li>${s}</li>`).join("")}
+        </ul>
+      `;
+    }
+  </script>
+
+</body>
+</html>
